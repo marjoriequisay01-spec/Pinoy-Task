@@ -95,5 +95,104 @@ document.getElementById("loginForm").addEventListener("submit", async (e) => {
 });
 </script>
 
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "Ilagay ang sarili mong apiKey",
+  authDomain: "pinoytask-2a655.firebaseapp.com",
+  projectId: "pinoytask-2a655",
+  storageBucket: "pinoytask-2a655.firebasestorage.app",
+  messagingSenderId: "894376465419",
+  appId: "1:894376465419:web:e6a78ca27d8d6b9c2fe30e"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.registerUser = async (name, email, password) => {
+  const result = await createUserWithEmailAndPassword(auth, email, password);
+
+  await setDoc(doc(db, "users", result.user.uid), {
+    name,
+    email,
+    balance: 0,
+    createdAt: serverTimestamp()
+  });
+
+  return result.user;
+};
+
+window.loginUser = (email, password) =>
+  signInWithEmailAndPassword(auth, email, password);
+
+onAuthStateChanged(auth, user => {
+  console.log(user ? user.email : "Not logged in");
+});
+</script>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+  getAuth,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+  getFirestore,
+  doc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "ILAGAY ANG TOTOONG API KEY MO",
+  authDomain: "pinoytask-2a655.firebaseapp.com",
+  projectId: "pinoytask-2a655",
+  storageBucket: "pinoytask-2a655.firebasestorage.app",
+  messagingSenderId: "894376465419",
+  appId: "1:894376465419:web:e6a78ca27d8d6b9c2fe30e"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+window.registerUser = async (name, email, password) => {
+  const result = await createUserWithEmailAndPassword(auth, email, password);
+
+  await setDoc(doc(db, "users", result.user.uid), {
+    name: name,
+    email: email,
+    balance: 0,
+    createdAt: serverTimestamp()
+  });
+
+  return result.user;
+};
+
+window.loginUser = (email, password) =>
+  signInWithEmailAndPassword(auth, email, password);
+
+onAuthStateChanged(auth, user => {
+  console.log(user ? user.email : "Not logged in");
+});
+</script>
 </body>
 </html>
