@@ -193,6 +193,62 @@ window.loginUser = (email, password) =>
 onAuthStateChanged(auth, user => {
   console.log(user ? user.email : "Not logged in");
 });
+</script> <script>
+document.getElementById("registerForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value.trim();
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  const confirm = document.getElementById("confirmPassword").value;
+  const message = document.getElementById("message");
+
+  if (password !== confirm) {
+    message.textContent = "Hindi magkapareho ang passwords!";
+    return;
+  }
+
+  try {
+    await window.registerUser(name, email, password);
+    message.textContent = "Account created successfully!";
+  } catch (error) {
+    message.textContent = error.message;
+  }
+});
+
+document.getElementById("loginForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  const email = document.getElementById("loginEmail").value.trim();
+  const password = document.getElementById("loginPassword").value;
+
+  try {
+    await window.loginUser(email, password);
+    document.getElementById("message").textContent = "Login successful!";
+  } catch (error) {
+    document.getElementById("message").textContent = error.message;
+  }
+});
 </script>
-</body>
+</body><div id="auth-section">
+  <h2>Welcome to Pinoy-Task!</h2>
+
+  <h3>Create Account</h3>
+  <form id="registerForm">
+    <input id="name" type="text" placeholder="Full Name" required>
+    <input id="email" type="email" placeholder="Email Address" required>
+    <input id="password" type="password" placeholder="Password" required minlength="6">
+    <input id="confirmPassword" type="password" placeholder="Confirm Password" required>
+    <button type="submit">Register</button>
+  </form>
+
+  <h3>Already have an account?</h3>
+  <form id="loginForm">
+    <input id="loginEmail" type="email" placeholder="Email Address" required>
+    <input id="loginPassword" type="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+  </form>
+
+  <p id="message"></p>
+</div>
 </html>
