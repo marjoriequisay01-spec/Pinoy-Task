@@ -59,7 +59,7 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
 
   try {
     await 
-window.registerUser = async (name, email, password) => {
+window.registerUser = async (name, email, password) => { => {
   const result = await createUserWithEmailAndPassword(
     auth, email, password
   );
