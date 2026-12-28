@@ -58,8 +58,22 @@ document.getElementById("registerForm").addEventListener("submit", async (e) => 
   }
 
   try {
-    await window.registerUser(email, password);
-    message.textContent = "Account created successfully!";
+    await 
+window.registerUser = async (name, email, password) => {
+  const result = await createUserWithEmailAndPassword(
+    auth, email, password
+  );
+
+  await setDoc(doc(db, "users", result.user.uid), {
+    name: name,
+    email: email,
+    balance: 0,
+    createdAt: serverTimestamp()
+  });
+
+  return result.user;
+};
+    .textContent = "Account created successfully!";
   } catch (error) {
     message.textContent = error.message;
   }
